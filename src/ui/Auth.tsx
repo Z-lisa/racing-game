@@ -37,8 +37,9 @@ export function Auth() {
   const signIn = async (provider: Provider) => {
     try {
       await authenticateUser(provider)
-    } catch (error: any) {
-      alert(error.error_description || error.message)
+    } catch (error) {
+      const err = error as { error_description?: string; message?: string }
+      alert(err.error_description || err.message)
     }
   }
 
