@@ -44,8 +44,8 @@ export function Auth() {
   }
 
   return (
-    <div>
-      <h2 className="auth-header">Want to save your score?</h2>
+    <div className="auth-container">
+      <p className="auth-hint">登录后可保存成绩（可选）</p>
       <div className="auth-providers">
         {providers.map(({ provider, label, Logo }, key) => (
           <button key={key} className="auth-provider" onClick={() => signIn(provider)}>

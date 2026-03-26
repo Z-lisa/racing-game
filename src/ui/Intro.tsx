@@ -32,11 +32,15 @@ export function Intro({ children }: { children: ReactNode }): JSX.Element {
       <Suspense fallback={null}>{children}</Suspense>
       <div className={`fullscreen bg ${loading ? 'loading' : 'loaded'} ${clicked && 'clicked'}`}>
         <div className="stack">
-          <div className="intro-keys">
-            <Keys style={{ paddingBottom: 20 }} />
-            <a className="start-link" href="#" onClick={() => setClicked(true)}>
-              {loading ? `loading ${progress.toFixed()} %` : 'Click to start'}
-            </a>
+          <div className="intro-main">
+            <h1 className="intro-title">RACING GAME</h1>
+            <p className="intro-subtitle">React Three Fiber</p>
+            <button className="start-button" onClick={() => setClicked(true)} disabled={loading}>
+              {loading ? `Loading ${progress.toFixed()}%` : '开始游戏'}
+            </button>
+            <div className="intro-keys-hint">
+              <Keys style={{ paddingTop: 30, opacity: 0.7 }} />
+            </div>
           </div>
           {session?.user?.aud !== 'authenticated' ? (
             <Auth />
